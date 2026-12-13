@@ -1,0 +1,105 @@
+/* =========================================================
+   style.css — Roblox Hub & GD Easy List
+   ออกแบบและรวบรวมโดย กาฟิว (gg) | @thecommunitygames
+   ========================================================= */
+
+:root {
+  --bg: #050810;
+  --surface: rgba(16, 23, 38, 0.78);
+  --surface-strong: rgba(11, 16, 28, 0.92);
+  --border: rgba(148, 163, 184, 0.16);
+  --border-glow: rgba(56, 189, 248, 0.45);
+  --accent: #38bdf8;
+  --accent-2: #a855f7;
+  --accent-3: #ec4899;
+  --ok: #22c55e;
+  --warn: #f59e0b;
+  --hard: #ef4444;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.18), transparent 40%),
+    radial-gradient(circle at 88% 16%, rgba(168, 85, 247, 0.18), transparent 44%),
+    radial-gradient(circle at 50% 95%, rgba(236, 72, 153, 0.1), transparent 45%),
+    var(--bg);
+  color: var(--text);
+  padding: 16px 14px 64px;
+  overflow-x: hidden;
+}
+
+/* ---------- แอนิเมชันหลัก ---------- */
+@keyframes floatSoft {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes borderPulse {
+  0%, 100% {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(56, 189, 248, 0.15);
+  }
+  50% {
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5), 0 0 22px rgba(168, 85, 247, 0.22);
+  }
+}
+
+@keyframes shineSweep {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(260%) skewX(-20deg); }
+}
+
+@keyframes barShimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* ---------- โครงหลัก ---------- */
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* ---------- ส่วนหัว Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 22px 18px;
+  margin-bottom: 14px;
+  text-align: center;
+  animation: fadeSlideIn 0.45s ease, borderPulse 4.5s infinite ease-in-out;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.05) 50%, transparent 70%);
+  pointer-events: none;
+  animation: shineSweep
